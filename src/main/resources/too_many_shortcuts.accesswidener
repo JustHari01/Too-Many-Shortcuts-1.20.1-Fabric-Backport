@@ -1,0 +1,16 @@
+accessWidener v2 named
+accessible	method	net/minecraft/client/util/InputUtil$Type	mapKey	(Lnet/minecraft/client/util/InputUtil$Type;Ljava/lang/String;I)V
+accessible	field	net/minecraft/client/util/InputUtil$Key	KEYS	Ljava/util/Map;
+accessible method net/minecraft/client/option/KeyBinding reset ()V
+
+# Open the Keybinding. File
+accessible field net/minecraft/client/option/KeyBinding boundKey Lnet/minecraft/client/util/InputUtil$Key;
+accessible field net/minecraft/client/option/KeyBinding defaultKey Lnet/minecraft/client/util/InputUtil$Key;
+accessible field net/minecraft/client/option/KeyBinding KEYS_BY_ID Ljava/util/Map;
+accessible class net/minecraft/client/gui/widget/EntryListWidget$Entry
+accessible field net/minecraft/client/gui/widget/EntryListWidget children Ljava/util/List;
+#accessible field net/minecraft/client/gui/screen/option/GameOptionsScreen body Lnet/minecraft/client/gui/widget/OptionListWidget;
+# Access parent screen
+accessible field net/minecraft/client/gui/screen/option/GameOptionsScreen parent Lnet/minecraft/client/gui/screen/Screen;
+accessible field net/minecraft/client/gui/widget/EntryListWidget client Lnet/minecraft/client/MinecraftClient;
+accessible method net/minecraft/client/option/GameOptions setPlayerModelPart (Lnet/minecraft/client/render/entity/PlayerModelPart;Z)V

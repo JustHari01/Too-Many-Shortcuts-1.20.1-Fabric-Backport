@@ -1,0 +1,30 @@
+plugins {
+ id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.10'
+ id 'fabric-loom' version '1.13.6'
+ id 'org.jetbrains.kotlin.jvm' version '2.2.10'
+}
+group='dev.kingtux'
+version='0.0.14+fabric.1.20.1.unofficial.1'
+repositories { mavenCentral() }
+loom { accessWidenerPath=file('src/main/resources/too_many_shortcuts.accesswidener') }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+    modImplementation 'net.fabricmc:fabric-language-kotlin:1.13.5+kotlin.2.2.10'
+}
+tasks.withType(JavaCompile).configureEach { options.release=17 }
+kotlin { compilerOptions { jvmTarget=org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+jar { from 'LICENSE','NOTICE' }
+processResources { filesMatching('fabric.mod.json'){expand(version:project.version)} }
+sourceSets.main.java.srcDir 'probe-src'
+tasks.named('processResources') {
+ doLast {
+  def f = new File(destinationDir,'fabric.mod.json')
+  def data = new groovy.json.JsonSlurper().parse(f)
+  data.entrypoints.preLaunch=['probe.Check']
+  f.text=groovy.json.JsonOutput.toJson(data)
+ }
+}
+tasks.named('runClient') { jvmArgs '-Djava.awt.headless=true' }

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.kingtux.tms.gui.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "OpenTMSKeybindsScreen"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
